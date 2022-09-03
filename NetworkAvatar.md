@@ -45,6 +45,10 @@ public class NetworkAvatar : OvrAvatarEntity
         {
             SetIsLocal(false);
             _creationInfo.features = Oculus.Avatar2.CAPI.ovrAvatar2EntityFeatures.Preset_Remote;
+            SampleInputManager sampleInputManager = OvrAvatarManager.Instance.gameObject.GetComponent<SampleInputManager>();
+            SetBodyTracking(sampleInputManager);
+            OvrAvatarLipSyncContext lipSyncInput = GameObject.FindObjectOfType<OvrAvatarLipSyncContext>();
+            SetLipSync(lipSyncInput);
             gameObject.name = "OtherAvatar";
         }
     }
